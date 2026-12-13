@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loot Exchange API</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            background: #101820;
+            color: #f4f7fb;
+        }
+
+        main {
+            width: min(680px, calc(100% - 40px));
+            padding: 32px;
+            border: 1px solid #33404d;
+            border-radius: 16px;
+            background: #18232d;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        a {
+            color: #79c7ff;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Loot Exchange API</h1>
+        <p>Вітаємо на головній сторінці сервісу обміну предметами.</p>
+        <nav aria-label="API sections">
+            <a href="/docs">Документація Swagger</a>
+            <a href="/users/">Користувачі</a>
+            <a href="/loot/test">Loot API</a>
+            <a href="/exchanges/test">Обміни</a>
+        </nav>
+    </main>
+</body>
+</html>

@@ -1,3 +1,26 @@
+import sys
+from pathlib import Path
+
+sys.pycache_prefix = str(Path(__file__).resolve().parent / "__pycache__")
+
+from fastapi import FastAPI
+from app.routers import user, loot, exchange
+from fastapi.responses import HTMLResponse
+from app.database import init_db
+
+init_db()
+
+app = FastAPI()
+
+app.include_router(user.router)
+app.include_router(loot.router)
+app.include_router(exchange.router)
+
+@app.get("/")
+def main_page():
+    index_path = Path(__file__).resolve().parent / "index.html"
+    return HTMLResponse(index_path.read_text(encoding="utf-8"))
+
 """
 user:
 id:  

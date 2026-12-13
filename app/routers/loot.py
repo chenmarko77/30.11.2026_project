@@ -1,6 +1,8 @@
-from sqlalchemy import DateTime, ForeignKey, String, Boolean
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-from app.database import Base
+from fastapi import APIRouter
 
-class User(Base):
-    id: Mapped[int] = mapped_column(primary_key=True)
+router = APIRouter(prefix="/loot", tags=["loot"])
+
+
+@router.get("/test")
+def test_loot_router():
+    return {"message": "Loot router is working"}

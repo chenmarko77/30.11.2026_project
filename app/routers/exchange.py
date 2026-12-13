@@ -1,6 +1,8 @@
-from sqlalchemy import DateTime, ForeignKey, String, Boolean
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-from app.database import Base
+from fastapi import APIRouter
 
-class User(Base):
-    id: Mapped[int] = mapped_column(primary_key=True)
+router = APIRouter(prefix="/exchanges", tags=["exchanges"])
+
+
+@router.get("/test")
+def test_exchange_router():
+    return {"message": "Exchange router is working"}
